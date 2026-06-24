@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yamaha XJ6 - Showroom Premium</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- FONDO DINÁMICO MEJORADO -->
+    <div class="racing-bg">
+        <div class="racing-beam racing-beam--1"></div>
+        <div class="racing-beam racing-beam--2"></div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL: CONTROL DE ESPACIO EN PANTALLA -->
+    <main class="showroom-container">
+        
+        <!-- CARD DE PRODUCTO -->
+        <article class="sport-card">
+            
+            <!-- CONTENEDOR HERO CON DATOS AL HOVER -->
+            <div class="sport-card_hero">
+                <img id="moto-img" src="assets/img/Yamaha-XJ6-caracteristicas.jpg" alt="Yamaha XJ6" class="sport-card_img">
+                <span class="sport-card_badge">ÚLTIMOS CUPOS</span>
+                
+                <!-- Telemetría táctica (Aparece con Hover en CSS) -->
+                <div class="sport-card_specs">
+                    <div class="spec-item"><span>MOTOR:</span> <span>600 CC / 4 Cil.</span></div>
+                    <div class="spec-item"><span>POTENCIA:</span> <span>77.5 CV</span></div>
+                    <div class="spec-item"><span>TOP SPEED:</span> <span>210 KM/H</span></div>
+                </div>
+            </div>
+
+            <!-- CUERPO DE LA CARD -->
+            <div class="sport-card_body">
+                
+                <!-- Fila de Título y Selector de Color -->
+                <div class="sport-card_header-row">
+                    <h1 class="sport-card_title">YAMAHA XJ6</h1>
+                    
+                    <!-- INNOVACIÓN: Selector de color interactivo -->
+                    <div class="color-picker">
+                        <button class="color-dot color-dot--white active" onclick="cambiarColor('blanca')"></button>
+                        <button class="color-dot color-dot--black" onclick="cambiarColor('negra')"></button>
+                    </div>
+                </div>
+
+                <p class="sport-card_description">
+                    Pura actitud Naked de alto cilindraje. El contraste radical de su carrocería resalta sobre su chasis de competición, ofreciendo un rugido inconfundible de 4 cilindros en línea listo para dominar el asfalto.
+                </p>
+
+                <!-- GATILLO DE VENTAS: Escasez limpia -->
+                <div class="sport-card_urgency">
+                    <span class="sport-card_urgency-label">DISPONIBILIDAD:</span>
+                    <span class="sport-card_urgency-counter">¡SÓLO 2 UNIDADES!</span>
+                </div>
+            </div>
+
+            <!-- BOTONES DE ACCIÓN -->
+            <div class="sport-card_actions">
+                <button class="sport-btn sport-btn--primary" onclick="abrirModal('Reserva')">
+                    <span>RESERVAR</span>
+                </button>
+                
+                <button class="sport-btn sport-btn--secondary" onclick="abrirModal('Test Ride')">
+                    <svg class="sport-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <span>TEST RIDE</span>
+                </button>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- INNOVACIÓN: VENTANA MODAL DE CONVERSIÓN COMPACTA -->
+    <div id="modal-captura" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="cerrarModal()">&times;</button>
+            <h2 id="modal-titulo" class="modal-title">AGENDAR TEST RIDE</h2>
+            <p class="modal-subtitle">Ingresa tus datos para verificar disponibilidad de agenda inmediata.</p>
+            
+            <form class="modal-form" onsubmit="procesarFormulario(event)">
+                <input type="text" placeholder="Nombre completo" required class="modal-input">
+                <input type="tel" placeholder="Número de WhatsApp" required class="modal-input">
+                <select class="modal-input" required>
+                    <option value="" disabled selected>¿Posees licencia A2?</option>
+                    <option value="si">Sí, vigente</option>
+                    <option value="no">No / En trámite</option>
+                </select>
+                <button type="submit" class="sport-btn sport-btn--primary modal-submit-btn">
+                    <span>CONFIRMAR SOLICITUD</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LÓGICA DE FUNCIONALIDADES -->
+    <script>
+        // 1. Selector de color dinámico
+        function cambiarColor(color) {
+            const imgElement = document.getElementById('moto-img');
+            const dots = document.querySelectorAll('.color-dot');
+            
+            // Alternar clase activa en los círculos
+            dots.forEach(dot => dot.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Cambiar la imagen según el color elegido
+            if(color === 'blanca') {
+                imgElement.src = 'assets/img/Yamaha-XJ6-caracteristicas.jpg';
+            } else {
+                // Aquí pondrías la ruta de la foto de la XJ6 negra
+                imgElement.src = 'assets/img/45813a7ff7e82b4cd98917af0eb871aa.jpg '; 
+            }
+        }
+
+        // 2. Control del Modal interactivo
+        function abrirModal(tipo) {
+            const modal = document.getElementById('modal-captura');
+            const titulo = document.getElementById('modal-titulo');
+            titulo.innerText = tipo === 'Reserva' ? 'ASEGURAR MI RESERVA' : 'AGENDAR TEST RIDE';
+            modal.classList.remove('hidden');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-captura').classList.add('hidden');
+        }
+
+        // 3. Simulación de procesamiento de datos
+        function procesarFormulario(e) {
+            e.preventDefault();
+            alert('¡Datos recibidos con éxito! Un asesor comercial se comunicará contigo por WhatsApp en los próximos 10 minutos.');
+            cerrarModal();
+        }
+    </script>
+</body>
+</html>
